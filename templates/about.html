@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Toko AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo"><a href="/">Toko AI</a></h1>
+            <nav class="nav">
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/products">Produk</a></li>
+                    <li><a href="/about">Tentang Kami</a></li>
+                    <li><a href="/contact">Kontak</a></li>
+                    {% if session.logged_in %}
+                        <li class="user-info">
+                            <span>Selamat Datang, {{ session.username }}!</span>
+                        </li>
+                        <li><a href="/profile">Profil Saya</a></li>
+                        <li><a href="/logout">Logout</a></li>
+                    {% else %}
+                        <li><a href="/login">Login</a></li>
+                        <li><a href="/register">Daftar</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+            <div class="search-and-cart">
+                <form action="/products" method="GET" class="search-form">
+                    <input type="text" name="query" placeholder="Cari produk...">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </form>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container flash-messages-container">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main class="main-content">
+        <section class="about-section">
+            <div class="container about-container">
+                <h2>Tentang Toko AI</h2>
+                <p>Selamat datang di Toko AI, destinasi utama Anda untuk produk teknologi terkemuka dan inovatif. Kami berdedikasi untuk menyediakan produk berkualitas tinggi yang meningkatkan kehidupan sehari-hari dan mendorong batas-batas kemajuan teknologi.</p>
+                
+                <h3>Visi Kami</h3>
+                <p>Visi kami adalah menjadi platform e-commerce terkemuka yang memberdayakan individu untuk menjelajahi dan memperoleh teknologi mutakhir dengan mudah dan percaya diri. Kami percaya pada kekuatan AI untuk merevolusi pengalaman berbelanja, menjadikan pencarian produk yang sempurna lebih intuitif dan pribadi.</p>
+
+                <h3>Misi Kami</h3>
+                <ul>
+                    <li>**Kurasi Produk Terbaik:** Kami secara cermat memilih setiap produk, memastikan hanya yang paling inovatif, andal, dan berkinerja tinggi yang sampai ke katalog kami.</li>
+                    <li>**Pengalaman Pelanggan yang Ditingkatkan AI:** Memanfaatkan kecerdasan buatan untuk rekomendasi produk yang dipersonalisasi, bantuan chatbot yang responsif, dan dukungan yang lancar.</li>
+                    <li>**Pendidikan dan Informasi:** Menyediakan sumber daya yang komprehensif dan deskripsi produk yang detail untuk membantu pelanggan membuat keputusan yang tepat.</li>
+                    <li>**Keunggulan Operasional:** Memastikan proses pengiriman yang cepat dan aman, serta layanan pelanggan yang luar biasa dari awal hingga akhir.</li>
+                </ul>
+
+                <h3>Mengapa Memilih Kami?</h3>
+                <p>Di Toko AI, kami bukan hanya menjual produk; kami menawarkan gerbang menuju masa depan teknologi. Dengan komitmen kami terhadap inovasi, kualitas, dan kepuasan pelanggan, kami yakin Anda akan menemukan apa yang Anda butuhkan untuk tetap terdepan dalam dunia yang terus berkembang.</p>
+                <p>Bergabunglah dengan komunitas kami dan rasakan perbedaan berbelanja dengan bantuan AI!</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Toko AI. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot Floating Button -->
+    <div class="chatbot-toggle-button" id="chatbotToggle">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <!-- Chatbot Window -->
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h3>Asisten AI</h3>
+            <button class="close-chatbot" id="closeChatbot">&times;</button>
+        </div>
+        <div class="chatbot-body" id="chatbotBody">
+            <!-- Pesan chatbot akan muncul di sini -->
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" id="chatbotInput" placeholder="Ketik pesan Anda...">
+            <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

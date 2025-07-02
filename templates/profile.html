@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Pengguna - Toko AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo"><a href="/">Toko AI</a></h1>
+            <nav class="nav">
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="#">Produk</a></li>
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Kontak</a></li>
+                    {# Tautan Login/Registrasi atau Selamat Datang/Logout #}
+                    {% if session.logged_in %}
+                        <li class="user-info">
+                            <span>Selamat Datang, {{ session.username }}!</span>
+                        </li>
+                        <li><a href="/profile">Profil Saya</a></li> {# Tautan ke halaman profil #}
+                        <li><a href="/logout">Logout</a></li>
+                    {% else %}
+                        <li><a href="/login">Login</a></li>
+                        <li><a href="/register">Daftar</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    {# Flash Messages #}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container flash-messages-container">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main class="main-content">
+        <section class="profile-section">
+            <div class="container profile-container">
+                <h2>Profil Pengguna</h2>
+                <div class="profile-details">
+                    <p><strong>Nama Pengguna:</strong> {{ session.username }}</p>
+                    <p><strong>Email:</strong> {{ session.email }}</p>
+                    {# Di sini Anda bisa menambahkan informasi profil lainnya seperti alamat, riwayat pesanan (jika sudah diimplementasikan) #}
+                </div>
+                <a href="/" class="button primary-button">Kembali ke Beranda</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Toko AI. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot Floating Button -->
+    <div class="chatbot-toggle-button" id="chatbotToggle">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <!-- Chatbot Window -->
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h3>Asisten AI</h3>
+            <button class="close-chatbot" id="closeChatbot">&times;</button>
+        </div>
+        <div class="chatbot-body" id="chatbotBody">
+            <!-- Pesan chatbot akan muncul di sini -->
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" id="chatbotInput" placeholder="Ketik pesan Anda...">
+            <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

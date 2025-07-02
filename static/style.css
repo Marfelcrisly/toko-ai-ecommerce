@@ -1,0 +1,1045 @@
+/* style.css */
+
+/* Reset dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Agar footer selalu di bawah */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Header */
+.header {
+    background-color: #fff;
+    color: #333;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    color: #333;
+    text-decoration: none;
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.nav ul li {
+    margin-left: 20px;
+}
+
+.nav ul li a {
+    color: #555;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav ul li a:hover {
+    color: #007bff;
+}
+
+.cart-icon {
+    position: relative;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #555;
+}
+
+.cart-count {
+    background-color: #ff4500;
+    color: #fff;
+    font-size: 0.7em;
+    border-radius: 50%;
+    padding: 3px 7px;
+    position: absolute;
+    top: -8px;
+    right: -8px;
+}
+
+/* Tombol */
+.button {
+    display: inline-block;
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1em;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.primary-button {
+    background-color: #28a745; /* Warna hijau untuk tombol utama */
+}
+
+.primary-button:hover {
+    background-color: #218838;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://placehold.co/1920x600/333333/ffffff?text=AI+E-commerce') no-repeat center center/cover;
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px;
+    border-radius: 10px; /* Sudut membulat */
+    margin: 20px auto;
+    width: 90%;
+    max-width: 1200px;
+}
+
+.hero h2 {
+    font-size: 3em;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+/* Products Section */
+.products-section {
+    padding: 40px 0;
+}
+
+.products-section h3 {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    color: #444;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card-link {
+    text-decoration: none; /* Hapus underline dari tautan */
+    color: inherit; /* Warisi warna teks dari parent */
+}
+
+.product-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.product-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.product-name {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.product-price {
+    font-size: 1.2em;
+    color: #007bff;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.product-description {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 15px;
+    height: 60px; /* Batasi tinggi deskripsi */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.add-to-cart-button {
+    background-color: #ff8c00; /* Warna oranye untuk tombol keranjang */
+}
+
+.add-to-cart-button:hover {
+    background-color: #cc7000;
+}
+
+/* Product Detail Section */
+.product-detail-section {
+    padding: 40px 0;
+}
+
+.product-detail-container {
+    display: flex;
+    gap: 40px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 30px;
+    align-items: flex-start;
+}
+
+.product-detail-image {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+
+.product-detail-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.product-detail-info {
+    flex: 2;
+}
+
+.product-detail-name {
+    font-size: 2.8em;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.product-detail-price {
+    font-size: 1.8em;
+    color: #007bff;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.product-detail-description {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.product-actions {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.buy-now-button {
+    background-color: #28a745;
+}
+
+.buy-now-button:hover {
+    background-color: #218838;
+}
+
+.back-to-products {
+    display: inline-block;
+    margin-top: 20px;
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.back-to-products:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Footer */
+.footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto; /* Dorong footer ke bawah */
+    border-top: 1px solid #444;
+}
+
+/* Chatbot styles */
+.chatbot-toggle-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #007bff;
+    color: #fff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8em;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    cursor: pointer;
+    z-index: 1000;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.chatbot-toggle-button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+.chatbot-window {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 350px;
+    height: 450px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    z-index: 1001;
+    overflow: hidden;
+    transform: scale(0); /* Sembunyikan secara default */
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-in-out;
+}
+
+.chatbot-window.active {
+    transform: scale(1); /* Tampilkan saat aktif */
+}
+
+.chatbot-header {
+    background-color: #007bff;
+    color: #fff;
+    padding: 15px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chatbot-header h3 {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+.close-chatbot {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5em;
+    cursor: pointer;
+}
+
+.chatbot-body {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+}
+
+.chatbot-message {
+    background-color: #e0e0e0;
+    padding: 10px 15px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.chatbot-message.user {
+    align-self: flex-end;
+    background-color: #d1e7dd; /* Warna hijau muda */
+}
+
+.chatbot-message.ai {
+    align-self: flex-start;
+    background-color: #e0f2f7; /* Warna biru muda */
+}
+
+.chatbot-footer {
+    display: flex;
+    padding: 15px;
+    border-top: 1px solid #eee;
+    background-color: #fff;
+}
+
+.chatbot-footer input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-right: 10px;
+    font-size: 1em;
+}
+
+.chatbot-footer button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: background-color 0.3s ease;
+}
+
+.chatbot-footer button:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive adjustments for modal */
+@media (max-width: 600px) {
+    .cart-modal-content {
+        width: 95%;
+        padding: 15px;
+    }
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .cart-item-image {
+        margin-bottom: 10px;
+    }
+    .cart-item-actions {
+        margin-top: 10px;
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* Styles for Shopping Cart Modal */
+.cart-modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 2000; /* Sit on top (higher than chatbot) */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+    justify-content: center;
+    align-items: center;
+}
+
+.cart-modal.active {
+    display: flex; /* Show when active */
+}
+
+.cart-modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    border-radius: 12px;
+    width: 80%; /* Could be responsive */
+    max-width: 600px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    max-height: 90%;
+}
+
+.cart-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.cart-modal-header h3 {
+    font-size: 1.5em;
+    color: #333;
+}
+
+.close-button {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cart-modal-body {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 10px; /* For scrollbar */
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.cart-item-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.cart-item-details {
+    flex-grow: 1;
+}
+
+.cart-item-details h4 {
+    font-size: 1.1em;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.cart-item-details p {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-item-actions input {
+    width: 50px;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.remove-item-button {
+    background-color: #dc3545; /* Red for remove button */
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+.remove-item-button:hover {
+    background-color: #c82333;
+}
+
+#emptyCartMessage {
+    text-align: center;
+    color: #777;
+    font-style: italic;
+    padding: 20px;
+}
+
+.cart-modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.cart-total {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #333;
+}
+
+/* Styles for Search Form in Header */
+.search-and-cart {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Space between search and cart */
+}
+
+.search-form {
+    display: flex;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden; /* Ensures button corners match form */
+}
+
+.search-form input[type="text"] {
+    border: none;
+    padding: 8px 12px;
+    font-size: 1em;
+    outline: none; /* Remove outline on focus */
+    width: 200px; /* Adjust as needed */
+}
+
+.search-form button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search-form button:hover {
+    background-color: #0056b3;
+}
+
+
+/* Responsive adjustments for modal */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+    }
+
+    .nav ul {
+        margin-top: 10px;
+    }
+
+    .nav ul li {
+        margin: 0 10px;
+    }
+
+    .hero h2 {
+        font-size: 2em;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr; /* Satu kolom untuk mobile */
+    }
+
+    .product-detail-container {
+        flex-direction: column;
+    }
+
+    .chatbot-window {
+        width: 90%;
+        right: 5%;
+        bottom: 80px;
+        height: 70%;
+    }
+
+    .chatbot-toggle-button {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 1.5em;
+    }
+
+    .search-and-cart {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .search-form {
+        width: 100%;
+    }
+
+    .search-form input[type="text"] {
+        width: calc(100% - 40px); /* Adjust width for button */
+    }
+
+    .cart-modal-content {
+        width: 95%;
+        padding: 15px;
+    }
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .cart-item-image {
+        margin-bottom: 10px;
+    }
+    .cart-item-actions {
+        margin-top: 10px;
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* ------------------------------------ */
+/* NEW STYLES FOR AUTHENTICATION FORMS */
+/* ------------------------------------ */
+
+.auth-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh; /* Set a minimum height for centering */
+    padding: 40px 20px;
+}
+
+.auth-container {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    padding: 40px;
+    width: 100%;
+    max-width: 450px; /* Max width for forms */
+    text-align: center;
+}
+
+.auth-container h2 {
+    font-size: 2.2em;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.auth-form .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.auth-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+}
+
+.auth-form input[type="email"],
+.auth-form input[type="password"],
+.auth-form input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    box-sizing: border-box; /* Include padding in width */
+}
+
+.auth-form input[type="email"]:focus,
+.auth-form input[type="password"]:focus,
+.auth-form input[type="text"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.auth-submit-button {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.auth-link {
+    margin-top: 25px;
+    font-size: 0.95em;
+    color: #666;
+}
+
+.auth-link a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* Flash Messages */
+.flash-messages {
+    margin-bottom: 20px;
+}
+
+.alert {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Responsive for auth forms */
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 25px;
+        margin: 0 15px; /* Add some side margin for smaller screens */
+    }
+    .auth-container h2 {
+        font-size: 1.8em;
+    }
+    .auth-submit-button {
+        font-size: 1em;
+        padding: 10px 15px;
+    }
+}
+
+/* ------------------------------------ */
+/* STYLES FOR CHECKOUT & ORDER CONFIRMATION */
+/* ------------------------------------ */
+.checkout-section,
+.order-confirmation-section {
+    padding: 40px 0;
+}
+
+.checkout-container,
+.order-details-summary {
+    display: flex;
+    gap: 30px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 30px;
+    align-items: flex-start; /* Align items to the top */
+}
+
+.checkout-form {
+    flex: 2; /* Take more space */
+    min-width: 300px;
+}
+
+.checkout-form h3,
+.order-details-summary h3 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: #444;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.checkout-form .form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.checkout-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #555;
+}
+
+.checkout-form input[type="text"],
+.checkout-form input[type="email"],
+.checkout-form input[type="tel"],
+.checkout-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+.checkout-form input[type="text"]:focus,
+.checkout-form input[type="email"]:focus,
+.checkout-form input[type="tel"]:focus,
+.checkout-form select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.checkout-submit-button {
+    width: auto; /* Override 100% for auth form */
+    padding: 12px 25px;
+    font-size: 1.1em;
+    margin-top: 20px;
+}
+
+.order-summary {
+    flex: 1; /* Take less space, but flexible */
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.05);
+}
+
+.order-summary #checkoutOrderItems p {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.checkout-total {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-top: 15px;
+    font-size: 1.3em;
+    font-weight: 700;
+    color: #333;
+}
+
+/* Order Confirmation Page Specific Styles */
+.order-confirmation-section {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.confirmation-message {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.order-details-summary {
+    display: flex;
+    flex-direction: column; /* Stack details vertically */
+    gap: 20px;
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    text-align: left;
+}
+
+.customer-details,
+.ordered-items {
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background-color: #fcfcfc;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.customer-details h4,
+.ordered-items h4 {
+    font-size: 1.2em;
+    color: #333;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 8px;
+}
+
+.customer-details p {
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.customer-details strong {
+    color: #333;
+}
+
+.ordered-items ul {
+    list-style: none;
+    padding: 0;
+}
+
+.ordered-items li {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+    color: #555;
+    line-height: 1.5;
+}
+
+.total-confirmation-price {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #28a745; /* Green for total */
+    margin-top: 20px;
+    text-align: right;
+    padding-right: 10px;
+}
+
+.back-to-home {
+    margin-top: 30px;
+    padding: 12px 30px;
+    font-size: 1.1em;
+}
+
+/* Global Flash Message Container Style */
+.flash-messages-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 20px auto 0 auto; /* Ensure it's below header */
+}
+
+/* Responsive adjustments for Checkout and Order Confirmation */
+@media (max-width: 768px) {
+    .checkout-container,
+    .order-details-summary {
+        flex-direction: column; /* Stack columns vertically */
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .checkout-form,
+    .order-summary {
+        width: 100%;
+        min-width: unset; /* Remove min-width for mobile */
+    }
+
+    .checkout-submit-button {
+        width: 100%; /* Full width button on mobile */
+    }
+
+    .total-confirmation-price {
+        text-align: left; /* Align total left on mobile */
+        padding-right: 0;
+    }
+}

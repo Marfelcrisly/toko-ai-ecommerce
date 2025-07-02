@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Toko AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo"><a href="/">Toko AI</a></h1>
+            <nav class="nav">
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="#">Produk</a></li>
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Kontak</a></li>
+                    {# Tautan Login/Registrasi atau Selamat Datang/Logout #}
+                    {% if session.logged_in %}
+                        <li class="user-info">
+                            <span>Selamat Datang, {{ session.username }}!</span>
+                        </li>
+                        <li><a href="/logout">Logout</a></li>
+                    {% else %}
+                        <li><a href="/login">Login</a></li>
+                        <li><a href="/register">Daftar</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    {# Flash Messages - Akan ditampilkan di halaman checkout #}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container flash-messages-container">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main class="main-content">
+        <section class="checkout-section">
+            <div class="container">
+                <h2>Lanjutkan ke Pembayaran</h2>
+                <div class="checkout-container">
+                    <form id="checkoutForm" action="/checkout" method="POST" class="checkout-form">
+                        <h3>Informasi Pengiriman</h3>
+                        <div class="form-group">
+                            <label for="fullName">Nama Lengkap:</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Alamat:</label>
+                            <input type="text" id="address" name="address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">Kota:</label>
+                            <input type="text" id="city" name="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="postalCode">Kode Pos:</label>
+                            <input type="text" id="postalCode" name="postalCode" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Nomor Telepon:</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <h3>Metode Pembayaran (Simulasi)</h3>
+                        <div class="form-group">
+                            <label for="paymentMethod">Pilih Metode:</label>
+                            <select id="paymentMethod" name="paymentMethod">
+                                <option value="transfer">Transfer Bank</option>
+                                <option value="ewallet">E-Wallet</option>
+                                <option value="creditcard">Kartu Kredit/Debit</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Hidden input to carry cart items data -->
+                        <input type="hidden" id="orderItems" name="order_items">
+
+                        <button type="submit" class="button primary-button checkout-submit-button">Konfirmasi Pesanan</button>
+                    </form>
+
+                    <div class="order-summary">
+                        <h3>Ringkasan Pesanan</h3>
+                        <div id="checkoutOrderItems">
+                            <!-- Items from cart will be displayed here via JavaScript -->
+                            <p>Tidak ada item di keranjang.</p>
+                        </div>
+                        <div class="checkout-total">
+                            Total: <span id="checkoutTotalPrice">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Toko AI. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot Floating Button -->
+    <div class="chatbot-toggle-button" id="chatbotToggle">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <!-- Chatbot Window -->
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h3>Asisten AI</h3>
+            <button class="close-chatbot" id="closeChatbot">&times;</button>
+        </div>
+        <div class="chatbot-body" id="chatbotBody">
+            <!-- Pesan chatbot akan muncul di sini -->
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" id="chatbotInput" placeholder="Ketik pesan Anda...">
+            <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
